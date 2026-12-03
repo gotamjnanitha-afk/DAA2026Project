@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Compare four algorithms for planning an affordable trip.">
+  <title>Algorithm Explorer | Smart Trip Budget Optimizer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">A</span><span>Algorithm<span class="brand-light">Explorer</span></span></a>
+    <a class="github-link" href="https://github.com/" target="_blank" rel="noreferrer">GitHub ↗</a>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <span class="eyebrow"><span class="eyebrow-dot"></span> DESIGN · COMPUTE · COMPARE</span>
+        <h1>Make every rupee<br><span>take you further.</span></h1>
+        <p>Explore four algorithmic approaches to build the best trip within your budget. Same attractions, same budget, four different strategies.</p>
+        <a class="hero-cta" href="#optimizer">Start optimizing <span>↓</span></a>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="sun"></div><div class="mountain mountain-back"></div><div class="mountain mountain-front"></div>
+        <div class="lake"></div><div class="art-label"><span>YOUR NEXT ADVENTURE</span><strong>Plan smarter.</strong></div>
+        <div class="floating-tag">✦ Travel within budget</div>
+      </div>
+    </section>
+
+    <section class="intro-grid">
+      <article class="intro-card">
+        <span class="section-kicker">01 / THE PROBLEM</span>
+        <h2>Too many places.<br>One fixed budget.</h2>
+        <p>Travelers often have more attractions to visit than their budget allows. Choosing the right combination can be difficult.</p>
+      </article>
+      <article class="intro-card">
+        <span class="section-kicker">02 / WHY IT MATTERS</span>
+        <h2>Spend wisely.<br>Experience more.</h2>
+        <p>A smart plan helps travelers control expenses while choosing attractions that offer the greatest experience value.</p>
+      </article>
+      <article class="intro-card">
+        <span class="section-kicker">03 / WHAT WE COMPUTE</span>
+        <h2>The best-value<br>trip combination.</h2>
+        <p>Each approach selects attractions without exceeding the budget and reports the total cost, value and unused balance.</p>
+      </article>
+    </section>
+
+    <section class="optimizer-section" id="optimizer">
+      <div class="section-heading">
+        <div><span class="section-kicker">THE INTERACTIVE LAB</span><h2>Build your trip</h2></div>
+        <span class="live-pill"><span></span> READY TO COMPUTE</span>
+      </div>
+
+      <div class="workspace">
+        <section class="input-panel panel">
+          <div class="panel-heading"><div><span class="step-number">1</span><h3>Your trip details</h3></div><button id="resetBtn" class="text-button" type="button">Reset sample</button></div>
+          <label class="field-label" for="budget">Total budget <span>(₹)</span></label>
+          <div class="budget-input-wrap"><span>₹</span><input id="budget" type="number" min="1" step="1" value="5000" inputmode="numeric"></div>
+          <div class="attractions-heading"><h4>Available attractions</h4><span id="attractionCount">8 places</span></div>
+          <p class="helper">Enter a cost and an experience value for each place. Higher value means a more rewarding experience.</p>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Attraction name</th><th>Cost (₹)</th><th>Value</th><th></th></tr></thead>
+              <tbody id="attractionRows"></tbody>
+            </table>
+          </div>
+          <button id="addRowBtn" class="add-button" type="button">＋ Add attraction</button>
+          <button id="compareBtn" class="primary-button" type="button">Compare all algorithms <span>→</span></button>
+          <p id="validationMessage" class="validation" role="alert" aria-live="polite"></p>
+        </section>
+
+        <section class="results-panel panel">
+          <div class="panel-heading"><div><span class="step-number">2</span><h3>Algorithm results</h3></div><span class="result-note">Same input · Four approaches</span></div>
+          <div class="tabs" role="tablist" aria-label="Choose an algorithm">
+            <button class="tab active" data-algorithm="brute" role="tab" aria-selected="true">Brute Force</button>
+            <button class="tab" data-algorithm="divide" role="tab" aria-selected="false">Divide &amp; Conquer</button>
+            <button class="tab" data-algorithm="dp" role="tab" aria-selected="false">Dynamic Programming</button>
+            <button class="tab" data-algorithm="greedy" role="tab" aria-selected="false">Greedy</button>
+          </div>
+          <div id="emptyState" class="empty-state"><div class="empty-icon">⌁</div><h3>Your results will appear here</h3><p>Enter your trip details and select <strong>Compare all algorithms</strong> to see how each approach performs.</p></div>
+          <div id="resultContent" class="result-content hidden">
+            <div class="algorithm-title"><div><span class="section-kicker" id="resultEyebrow">APPROACH 01</span><h2 id="resultName">Brute Force</h2></div><span class="complexity-chip" id="timeComplexity">O(2ⁿ)</span></div>
+            <p id="algorithmSummary" class="algorithm-summary"></p>
+            <div class="metric-grid">
+              <div class="metric"><span>Total cost</span><strong id="totalCost">₹0</strong></div>
+              <div class="metric"><span>Experience value</span><strong id="totalValue">0</strong></div>
+              <div class="metric"><span>Budget left</span><strong id="remainingBudget">₹0</strong></div>
+            </div>
+            <div class="selected-box"><div class="selected-heading"><h4>Selected attractions</h4><span id="selectedCount">0 selected</span></div><ul id="selectedList"></ul></div>
+            <div class="explanation-box"><h4>How it works</h4><ol id="stepsList"></ol></div>
+            <div class="complexity-row"><div><span>Time complexity</span><strong id="timeDetail">O(2ⁿ)</strong></div><div><span>Space complexity</span><strong id="spaceDetail">O(n)</strong></div><div><span>Measured runtime</span><strong id="runtimeDetail">—</strong></div></div>
+            <p id="algorithmNote" class="algorithm-note"></p>
+          </div>
+        </section>
+      </div>
+      <section id="comparisonSection" class="comparison-panel panel hidden">
+        <div class="panel-heading"><div><span class="step-number">3</span><h3>Compare performance</h3></div><span class="result-note">Measured on your input</span></div>
+        <div class="comparison-table-wrap"><table class="comparison-table"><thead><tr><th>Approach</th><th>Best value</th><th>Total cost</th><th>Time complexity</th><th>Runtime</th></tr></thead><tbody id="comparisonRows"></tbody></table></div>
+        <p class="comparison-footnote">Runtime is measured in your browser and can vary by device. Big-O describes how work grows as the input size increases; it is not the same as measured runtime.</p>
+      </section>
+    </section>
+  </main>
+  <footer><span>ALGORITHM EXPLORER</span><span>Built to make algorithms easier to understand.</span></footer>
+  <script type="module" src="script.js"></script>
+</body>
+</html>
